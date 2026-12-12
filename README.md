@@ -39,6 +39,8 @@ Open [the full edition sample report](examples/full-report.html) locally after d
 
 [Settlecheck full edition on Payaion](https://payaion.com/d/GxCQkOsfgb6i) costs 12 USDC on Base. It adds a searchable printable report, source line numbers, header mapping, semicolon input, blank reference handling, JSON and CSV exports and a strict exit code for scheduled runs. The timed link expires December 26, 2026 at 01:10 UTC. The paid package has a separate internal-use license.
 
+An [alternative checkout on Speedbot](https://speedbot.dev/products/product_b2a9893f446f46fabf03089a60dd62d1) offers the same files. Choose one checkout only. See the [sample exception table](examples/review.md) before buying.
+
 The Lite Python files are MIT licensed.
 
 ## Use with an MCP client

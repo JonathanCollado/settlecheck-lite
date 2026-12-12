@@ -1,0 +1,28 @@
+name: Publish MCP bundle
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'JonathanCollado/settlecheck-lite' && github.ref == 'refs/tags/v1.1.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check release and run tests
+        run: |
+          node mcp/test.js
+          python3 -m unittest
+          curl -fsSL "$(jq -r '.packages[0].identifier' server.json)" -o bundle.mcpb
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  bundle.mcpb" | sha256sum -c -
+      - name: Publish to the MCP Registry
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  publisher.tar.gz" | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+

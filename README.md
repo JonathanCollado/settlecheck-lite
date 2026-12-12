@@ -40,3 +40,23 @@ Open [the full edition sample report](examples/full-report.html) locally after d
 [Settlecheck full edition on Payaion](https://payaion.com/d/GxCQkOsfgb6i) costs 12 USDC on Base. It adds a searchable printable report, source line numbers, header mapping, semicolon input, blank reference handling, JSON and CSV exports and a strict exit code for scheduled runs. The timed link expires December 26, 2026 at 01:10 UTC. The paid package has a separate internal-use license.
 
 The Lite Python files are MIT licensed.
+
+## Use with an MCP client
+
+Install the [MCP bundle](https://github.com/JonathanCollado/settlecheck-lite/releases/download/v1.1.0/settlecheck-lite.mcpb) in a compatible desktop client or run `node mcp/server.js` as a local stdio server (Node.js 20+). The tool accepts rows directly. It reads no files and makes no network requests. Your AI client may send tool inputs and results to its provider. Use anonymized references.
+
+Call `compare_deposits` with the following example arguments.
+
+```json
+{
+  "payouts": [
+    {"reference":"batch-A","currency":"USD","amount":"110.00"},
+    {"reference":"batch-A","currency":"USD","amount":"-10.00"}
+  ],
+  "bank": [{"reference":"batch-A","currency":"USD","amount":"95.00"}]
+}
+```
+
+The result shows a difference of `-5.00` with payout rows 1 and 2 and bank row 1. Amounts are strings with at most 14 digits before the decimal and two after it. Each side accepts up to 2,000 rows. If `nextOffset` is non-null, pass it as `offset` with the same arrays to get the next page of up to 50 differences. Equal totals are omitted.
+
+Run `node mcp/test.js` to check the comparison logic. The MCP server and tests are MIT licensed.

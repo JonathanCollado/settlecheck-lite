@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.JonathanCollado/settlecheck-lite",
+  "title": "Settlecheck Lite",
+  "version": "1.1.0",
+  "description": "Compare payout batches and bank deposits by reference and currency using exact decimal amounts.",
+  "repository": {
+    "url": "https://github.com/JonathanCollado/settlecheck-lite",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/JonathanCollado/settlecheck-lite/releases/download/v1.1.0/settlecheck-lite.mcpb",
+      "fileSha256": "3881d4a777563a846d3d638cf8dcca7007c8ae363f287441589636f7f2345573",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

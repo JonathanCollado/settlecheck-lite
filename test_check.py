@@ -16,3 +16,7 @@ class TestDeposits(unittest.TestCase):
 
     def test_currency(self):
         self.assertEqual(len(list(differences({("EUR", "x"): 1}, {("USD", "x"): 1}))), 2)
+
+    def test_skill_script(self):
+        bundled = Path("skills/reconcile-payouts/scripts/check.py")
+        self.assertEqual(bundled.read_bytes(), Path("check.py").read_bytes())

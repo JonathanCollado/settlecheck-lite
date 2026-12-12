@@ -43,6 +43,17 @@ An [alternative checkout on Speedbot](https://speedbot.dev/products/product_b2a9
 
 The Lite Python files are MIT licensed.
 
+## Install as an agent skill
+
+```sh
+npx skills add JonathanCollado/settlecheck-lite --skill reconcile-payouts
+```
+
+Ask your agent to compare two local CSVs and report exceptions by currency.
+The [skill](skills/reconcile-payouts/SKILL.md) includes the same Python
+checker. It runs offline. Your agent may still send context to its provider.
+Use the standalone command for a fully local workflow.
+
 ## Use with an MCP client
 
 Install the [MCP bundle](https://github.com/JonathanCollado/settlecheck-lite/releases/download/v1.1.0/settlecheck-lite.mcpb) in a compatible desktop client or run `node mcp/server.js` as a local stdio server (Node.js 20+). The tool accepts rows directly. It reads no files and makes no network requests. Your AI client may send tool inputs and results to its provider. Use anonymized references.

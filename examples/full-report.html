@@ -1,0 +1,29 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Settlecheck | Deposit review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#153330;font:15px system-ui}
+main{max-width:1350px;margin:auto;padding:4vw}header{border-bottom:2px solid;padding:0 0 16px;font-weight:800;letter-spacing:.13em}
+h1{font:normal clamp(34px,5vw,62px) Georgia;margin:32px 0 10px}p{color:#47605a;line-height:1.6}
+aside,nav{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0;align-items:center}section{background:#10483f;color:white;padding:20px 24px;line-height:1.6;min-width:235px}
+strong{display:block;font:34px Georgia;margin:6px 0 16px;color:#dbf298}
+input,select,button{font:inherit;color:inherit;background:white;border:1px solid #bbc8be;padding:10px;max-width:100%}
+button{cursor:pointer}article{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;background:white}
+td,th{padding:14px;text-align:right;border-bottom:1px solid #dde4dc;white-space:nowrap}th{background:#e2e7df}td:first-child,td:nth-child(2),th:first-child,th:nth-child(2){text-align:left}td:first-child{color:#ab3b10;font-weight:600}tr.ok td:first-child{color:#13715c}
+@media print{nav{display:none}main{padding:0}td,th{font-size:9px;padding:4px;white-space:normal;overflow-wrap:anywhere}section,strong{color:black}article{overflow:visible}@page{size:landscape}}
+</style><main><header>SETTLECHECK &nbsp; / &nbsp; DEPOSIT REVIEW</header>
+<h1>4 of 5 groups need review</h1>
+<p>Difference = received minus expected. Totals include all rows, even when the table is filtered.</p>
+<aside><section><b>EUR</b><strong>0.00</strong>Received 23.50<br>Expected 23.50</section><section><b>USD</b><strong>0.00</strong>Received 235.00<br>Expected 235.00</section></aside>
+<nav><input id=q type=search aria-label="Search references" placeholder="Search references"><select id=s aria-label="Status"><option value="">All statuses</option><option>amount mismatch</option><option>bank only</option><option>matched</option><option>multiple deposits</option><option>payout only</option></select><button onclick="window.print()">Print view</button><output id=num></output></nav>
+<article><table><thead><tr><th>Status</th><th>Reference</th><th>Currency</th><th>Payout Rows</th><th>Bank Rows</th><th>Expected</th><th>Received</th><th>Difference</th><th>Source Lines</th><th>Bank Lines</th></tr></thead><tbody><tr><td>matched</td><td>batch-A</td><td>USD</td><td>2</td><td>1</td><td>100.00</td><td>100.00</td><td>0.00</td><td>2 3</td><td>2</td></tr><tr><td>amount mismatch</td><td>batch-B</td><td>USD</td><td>1</td><td>1</td><td>85.00</td><td>80.00</td><td>-5.00</td><td>4</td><td>3</td></tr><tr><td>multiple deposits</td><td>batch-C</td><td>EUR</td><td>1</td><td>2</td><td>23.50</td><td>23.50</td><td>0.00</td><td>5</td><td>4 5</td></tr><tr><td>payout only</td><td>batch-D</td><td>USD</td><td>1</td><td>0</td><td>50.00</td><td>0.00</td><td>-50.00</td><td>6</td><td></td></tr><tr><td>bank only</td><td>batch-E</td><td>USD</td><td>0</td><td>1</td><td>0.00</td><td>55.00</td><td>55.00</td><td></td><td>6</td></tr></tbody></table></article>
+<p>Line numbers refer to the original CSV files, including the header. Multiple deposits need review even if the sum agrees. A match checks totals only.</p>
+</main>
+<script>
+const rows=Array.from(document.querySelectorAll("tbody tr")), q=document.querySelector("#q"),s=document.querySelector("#s");
+function update(){let n=0; for(const row of rows){
+const status=row.cells[0].textContent;
+row.classList.toggle("ok",status==="matched");
+row.hidden=!!((s.value && status!==s.value)||!row.cells[1].textContent.toLowerCase().includes(q.value.toLowerCase()));
+if(!row.hidden)n++}document.querySelector("#num").textContent=n+" shown"}
+q.oninput=s.onchange=update;update()
+</script></html>

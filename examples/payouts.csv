@@ -1,0 +1,6 @@
+reference,currency,net
+batch-A,USD,110.00
+batch-A,USD,-10.00
+batch-B,USD,85.00
+batch-C,EUR,23.50
+batch-D,USD,50.00
